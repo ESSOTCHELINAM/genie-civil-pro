@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNIE CIVIL PRO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f5f8;color:#152235}
+header{background:linear-gradient(135deg,#12345a,#176b83);color:#fff;padding:24px 18px}
+header h1{margin:0 0 8px;font-size:26px}header p{margin:0;color:#d9eaf4}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;position:sticky;top:0;box-shadow:0 2px 6px #0001}
+nav button{border:0;border-radius:10px;background:#e3edf4;padding:10px 12px;color:#14334e;font-weight:bold}
+nav button.active{background:#176b83;color:#fff}
+main{max-width:850px;margin:18px auto;padding:0 14px}.panel{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 14px #1020300d}
+h2{margin-top:0;color:#174e70}label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #ccd6df;border-radius:9px;font-size:16px}
+button.calc{margin-top:14px;background:#176b83;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
+.result{margin-top:14px;background:#eaf5f8;border-radius:10px;padding:12px;white-space:pre-line}
+.small{font-size:13px;color:#536476}.hidden{display:none}.warning{background:#fff6df;padding:12px;border-radius:10px;color:#70551a}
+footer{text-align:center;padding:24px;color:#526577}
+</style>
+</head>
+<body>
+<header><h1>🏗️ GÉNIE CIVIL PRO</h1><p>Outils pratiques de chantier • Estimations en FCFA • Togo</p></header>
+<nav id="nav"><button class="active" data-page="home">Accueil</button><button data-page="concrete">Béton</button><button data-page="materials">Matériaux</button><button data-page="steel">Acier</button><button data-page="quote">Devis</button><button data-page="site">Chantier</button></nav>
+<main>
+<section id="home" class="page"><div class="panel"><h2>Bienvenue</h2><p>Une boîte à outils simple pour les techniciens, artisans et professionnels du bâtiment.</p><p>Utilisez les modules pour effectuer des estimations rapides, préparer vos quantités et organiser le chantier.</p><div class="warning">⚠️ Ces résultats sont indicatifs. Ils ne remplacent pas les plans, vérifications réglementaires ni les calculs d'un ingénieur structure.</div></div><div class="panel"><h2>À propos</h2><p>Application conçue pour les besoins de chantier au Togo et les estimations en FCFA.</p><p><b>Technicien :</b> ANAKPA E. Héritier</p></div></section>
+<section id="concrete" class="page hidden"><div class="panel"><h2>Calcul du volume de béton</h2><label>Longueur (m)</label><input id="cl" type="number" step="any" placeholder="ex. 5"><label>Largeur (m)</label><input id="cw" type="number" step="any" placeholder="ex. 3"><label>Épaisseur / hauteur (m)</label><input id="ch" type="number" step="any" placeholder="ex. 0.15"><button class="calc" onclick="concrete()">Calculer</button><div id="cr" class="result hidden"></div><p class="small">Volume géométrique uniquement. La composition du béton doit être adaptée à l'ouvrage.</p></div></section>
+<section id="materials" class="page hidden"><div class="panel"><h2>Estimation indicative des matériaux</h2><label>Volume de béton (m³)</label><input id="mv" type="number" step="any" placeholder="Volume"><label>Dosage (kg de ciment/m³)</label><input id="md" type="number" value="350"><label>Contenance du sac (kg)</label><input id="mb" type="number" value="50"><label>Coefficient indicatif de sable (m³/m³ béton)</label><input id="ms" type="number" value="0.5" step="any"><label>Coefficient indicatif de gravier (m³/m³ béton)</label><input id="mg" type="number" value="0.8" step="any"><button class="calc" onclick="materials()">Calculer</button><div id="mr" class="result hidden"></div><p class="small">Coefficients approximatifs pour estimation préliminaire, à confirmer selon formulation, granulométrie, humidité et pertes.</p></div></section>
+<section id="steel" class="page hidden"><div class="panel"><h2>Poids théorique des barres d'acier</h2><label>Diamètre (mm)</label><select id="sd"><option value="6">6 mm</option><option value="8">8 mm</option><option value="10">10 mm</option><option value="12">12 mm</option><option value="14">14 mm</option><option value="16">16 mm</option><option value="20">20 mm</option><option value="25">25 mm</option><option value="32">32 mm</option></select><label>Longueur totale (m)</label><input id="sl" type="number" step="any" placeholder="Longueur"><button class="calc" onclick="steel()">Calculer</button><div id="sr" class="result hidden"></div><p class="small">Approximation : poids = diamètre² / 162 × longueur. Ce module ne dimensionne pas le ferraillage.</p></div></section>
+<section id="quote" class="page hidden"><div class="panel"><h2>Mini-devis</h2><label>Désignation</label><input id="qn" placeholder="ex. Ciment, main-d'œuvre..."><label>Quantité</label><input id="qq" type="number" step="any"><label>Prix unitaire (FCFA)</label><input id="qp" type="number" step="any"><button class="calc" onclick="quote()">Calculer le montant</button><div id="qr" class="result hidden"></div><p class="small">Saisissez les prix actualisés localement. Cette version ne contient pas de mercuriale officielle.</p></div></section>
+<section id="site" class="page hidden"><div class="panel"><h2>Suivi de chantier — notes</h2><label>Activité / observation du jour</label><textarea id="note" rows="5" style="width:100%;padding:12px;border:1px solid #ccd6df;border-radius:9px;font-size:16px" placeholder="Travaux réalisés, difficultés, matériaux, sécurité..."></textarea><button class="calc" onclick="saveNote()">Afficher la note</button><div id="nr" class="result hidden"></div><p class="small">Cette première version n'enregistre pas les notes durablement.</p></div></section>
+</main><footer>GÉNIE CIVIL PRO • Prototype v1 • ANAKPA E. Héritier</footer>
+<script>
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(b.dataset.page).classList.remove("hidden")}));
+function show(id,t){let e=document.getElementById(id);e.textContent=t;e.classList.remove("hidden")}
+function concrete(){let l=+cl.value,w=+cw.value,h=+ch.value;if(l>0&&w>0&&h>0)show("cr",`Volume : ${(l*w*h).toFixed(3)} m³`);else show("cr","Veuillez saisir des dimensions positives.")}
+function materials(){let v=+mv.value,d=+md.value,b=+mb.value,s=+ms.value,g=+mg.value;if(v>0&&d>0&&b>0)show("mr",`Ciment : ${(v*d/b).toFixed(2)} sacs de ${b} kg (≈ ${Math.ceil(v*d/b)} sacs)\nSable : ${(v*s).toFixed(2)} m³\nGravier : ${(v*g).toFixed(2)} m³`);else show("mr","Saisissez des valeurs positives.")}
+function steel(){let dia=+sd.value,len=+sl.value;if(len>0)show("sr",`Poids théorique : ${(dia*dia/162*len).toFixed(2)} kg`);else show("sr","Saisissez une longueur positive.")}
+function quote(){let n=qn.value||"Article",q=+qq.value,p=+qp.value;if(q>0&&p>=0)show("qr",`${n}\nQuantité : ${q}\nPrix unitaire : ${p.toLocaleString("fr-FR")} FCFA\nMontant : ${(q*p).toLocaleString("fr-FR")} FCFA`);else show("qr","Saisissez une quantité positive et un prix valide.")}
+function saveNote(){show("nr",note.value.trim()||"Veuillez écrire une note.")}
+</script></body></html>
