@@ -1,0 +1,16 @@
+{
+  "name": "Genie Civil Pro",
+  "short_name": "GenieCivilPro",
+  "description": "Application pour les professionnels du genie civil - Beton, Materiaux, Acier, Devis, Chantier",
+  "start_url": "/genie-civil-pro/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
